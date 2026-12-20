@@ -1,0 +1,13 @@
+flowchart LR
+    subgraph Redis["Redis — what each key family does"]
+        EV["irctc:events<br/>Stream + consumer groups<br/>domain events, at-least-once"]
+        DATA["irctc:data:&lt;collection&gt;<br/>Hash per collection<br/>+ PUBLISH data-changed"]
+        LOCK["irctc:lock:&lt;name&gt;<br/>SET NX PX + Lua release"]
+        TMP["irctc:tmp:captcha:&lt;id&gt;<br/>SET PX, GETDEL"]
+        ACC["irctc:user-access<br/>Hash: status and role"]
+        CACHE["irctc:cache:gateway:&lt;url&gt;<br/>SET EX 300"]
+        RATE["irctc:rate:auth:&lt;ip&gt;:&lt;minute&gt;<br/>INCR + EXPIRE"]
+        MODEL["irctc:forecast:model<br/>current model JSON"]
+    end
+    SVC["services"] --> EV & DATA & LOCK & TMP & ACC & MODEL
+    GW["gateway"] --> CACHE & RATE

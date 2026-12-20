@@ -1,0 +1,209 @@
+erDiagram
+    %% IRCTC reservation system — entity relationship diagram
+    %% Source of truth: postgres-schema.sql. Rendered to er-diagram.svg by scripts/render-diagrams.mjs
+
+    TRAIN_TYPES ||--o{ TRAINS : "classifies"
+    TRAINS ||--|{ TRAIN_STOPS : "stops at"
+    STATIONS ||--o{ TRAIN_STOPS : "served by"
+    TRAINS ||--|{ TRAIN_CLASSES : "offers"
+    TRAVEL_CLASSES ||--o{ TRAIN_CLASSES : "offered in"
+    TRAINS ||--o{ TRAIN_RUNS : "departs as"
+    TRAIN_RUNS ||--|{ SEAT_POOLS : "is split into"
+    TRAVEL_CLASSES ||--o{ SEAT_POOLS : "class of"
+    QUOTAS ||--|{ WAITLIST_TYPES : "divided into"
+    WAITLIST_TYPES ||--o{ SEAT_POOLS : "kind of"
+    SEAT_POOLS ||--o{ BERTH_ALLOCATIONS : "berths held"
+    SEAT_POOLS ||--o{ POOL_QUEUE_ENTRIES : "RAC and WL queue"
+
+    USERS ||--o{ MASTER_PASSENGERS : "saves"
+    USERS ||--o{ BOOKINGS : "makes"
+    SEAT_POOLS ||--o{ BOOKINGS : "sells"
+    QUOTAS ||--o{ BOOKINGS : "requested in"
+    STATIONS ||--o{ BOOKINGS : "from, to, boarding"
+    BOOKINGS ||--|{ BOOKING_PASSENGERS : "carries"
+    BOOKINGS ||--o{ BOOKING_INFANTS : "carries"
+    BOOKINGS ||--o{ CANCELLATIONS : "has"
+    CANCELLATIONS ||--|{ CANCELLATION_PASSENGERS : "covers"
+    BOOKING_PASSENGERS ||--o{ CANCELLATION_PASSENGERS : "cancelled in"
+    BOOKING_PASSENGERS |o--o| BERTH_ALLOCATIONS : "sits on"
+    BOOKING_PASSENGERS |o--o| POOL_QUEUE_ENTRIES : "waits as"
+
+    BOOKINGS ||--o{ PAYMENTS : "paid by"
+    USERS ||--o{ PAYMENTS : "pays"
+    USERS ||--o{ AUDIT_LOG : "acts in"
+    USERS ||--o{ ANNOUNCEMENTS : "publishes"
+    TRAIN_RUNS ||--o{ FORECAST_OBSERVATIONS : "yields at chart"
+    WAITLIST_TYPES ||--o{ FORECAST_OBSERVATIONS : "kind of"
+    FORECAST_OBSERVATIONS }o--o{ FORECAST_MODELS : "train"
+
+    STATIONS {
+        varchar code PK
+        varchar name
+        varchar city
+        numeric latitude
+        numeric longitude
+    }
+    TRAIN_TYPES {
+        varchar code PK
+        smallint speed_kmph
+        numeric fare_factor
+        boolean has_catering
+    }
+    TRAINS {
+        char number PK
+        varchar name
+        varchar type_code FK
+        boolean_array runs_on
+        varchar status
+        boolean is_generated
+    }
+    TRAIN_STOPS {
+        char train_number PK,FK
+        smallint seq PK
+        varchar station_code FK
+        time arrival
+        time departure
+        integer distance_km
+        boolean is_remote_location
+    }
+    TRAVEL_CLASSES {
+        varchar code PK
+        boolean is_ac
+        boolean has_rac
+        smallint coaches
+        smallint berths_per_coach
+    }
+    TRAIN_CLASSES {
+        char train_number PK,FK
+        varchar class_code PK,FK
+    }
+    QUOTAS {
+        varchar code PK
+        varchar label
+        smallint max_passengers
+    }
+    WAITLIST_TYPES {
+        varchar kind PK
+        varchar wl_code
+        varchar quota_code FK
+    }
+    TRAIN_RUNS {
+        char train_number PK,FK
+        date run_date PK
+        timestamptz chart_prepared_at
+    }
+    SEAT_POOLS {
+        char train_number PK,FK
+        date run_date PK,FK
+        varchar class_code PK,FK
+        varchar quota_bucket PK
+        varchar wl_kind FK
+        smallint total_berths
+        smallint rac_seats
+        smallint wl_limit
+    }
+    BERTH_ALLOCATIONS {
+        varchar berth_id PK
+        varchar quota_bucket FK
+        uuid booking_id FK
+        smallint passenger_no FK
+        boolean is_simulated
+    }
+    POOL_QUEUE_ENTRIES {
+        varchar queue PK
+        smallint position PK
+        uuid booking_id FK
+        smallint passenger_no FK
+    }
+    USERS {
+        uuid id PK
+        varchar username UK
+        char password_hash
+        varchar role
+        varchar status
+        varchar email UK
+        char mobile UK
+    }
+    MASTER_PASSENGERS {
+        uuid id PK
+        uuid user_id FK
+        varchar name
+        smallint age
+    }
+    BOOKINGS {
+        uuid id PK
+        char pnr UK
+        uuid user_id FK
+        varchar status
+        varchar quota_code FK
+        varchar quota_bucket FK
+        varchar from_station FK
+        varchar to_station FK
+        numeric total_amount
+        uuid current_payment_id
+        timestamptz expires_at
+    }
+    BOOKING_PASSENGERS {
+        uuid booking_id PK,FK
+        smallint passenger_no PK
+        varchar name
+        smallint age
+        varchar booking_status
+        varchar current_status
+        numeric fare_total
+        boolean cancelled
+    }
+    BOOKING_INFANTS {
+        uuid booking_id PK,FK
+        smallint infant_no PK
+        varchar name
+    }
+    CANCELLATIONS {
+        varchar id PK
+        uuid booking_id FK
+        numeric charges
+        numeric refund_amount
+    }
+    CANCELLATION_PASSENGERS {
+        varchar cancellation_id PK,FK
+        smallint passenger_no PK,FK
+    }
+    PAYMENTS {
+        uuid id PK
+        uuid booking_id FK
+        uuid user_id FK
+        char reference UK
+        varchar gateway
+        varchar method
+        numeric amount
+        varchar status
+        numeric refund_amount
+        varchar refund_status
+    }
+    ANNOUNCEMENTS {
+        varchar id PK
+        varchar severity
+        varchar message
+        varchar created_by
+    }
+    AUDIT_LOG {
+        varchar id PK
+        uuid actor_id FK
+        varchar action
+        varchar target
+        jsonb meta
+    }
+    FORECAST_OBSERVATIONS {
+        uuid id PK
+        char train_number FK
+        date run_date FK
+        varchar wl_kind FK
+        smallint position_at_booking
+        boolean confirmed
+    }
+    FORECAST_MODELS {
+        varchar version PK
+        jsonb parameters
+        jsonb metrics
+        boolean is_current
+    }

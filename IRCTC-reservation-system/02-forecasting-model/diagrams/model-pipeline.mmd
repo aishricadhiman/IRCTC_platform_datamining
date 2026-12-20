@@ -1,0 +1,14 @@
+flowchart TB
+    subgraph Train["Training (npm run forecast:train, POST /api/forecast/retrain)"]
+        SIM["simulator.js<br/>40 000 simulated waitlisted tickets<br/>same quota rules as the engine"] --> FE
+        OBS[("forecastObservations<br/>real outcomes from charts")] --> FE
+        FE["features.js<br/>20 features"] --> LR["logisticRegression.js<br/>Adam + L2, standardised"]
+        LR --> EV["metrics.js<br/>AUC, log loss, Brier,<br/>calibration vs old rule"]
+        EV --> REG[("registry.js<br/>model file + Redis key")]
+    end
+    subgraph Serve["Serving (every availability shown)"]
+        AV["inventoryService.getAvailability<br/>GNWL 14 · 3A · 12 days"] --> PR["predictor.js<br/>p = σ(b + Σ wᵢxᵢ)"]
+        PR --> UI["72% · High chance"]
+    end
+    REG -->|"forecast.model-updated"| PR
+    CH["chart preparation"] -->|"chart.prepared<br/>outcomes"| OBS

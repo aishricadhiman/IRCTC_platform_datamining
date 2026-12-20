@@ -1,0 +1,46 @@
+{
+  "name": "irctc-junction",
+  "private": true,
+  "version": "2.0.0",
+  "type": "module",
+  "description": "Railway reservation system: React UI, reservation engine with quotas and RAC/WL, waitlist forecasting, monolith and Redis-synchronised microservices, PostgreSQL schema and a payment gateway.",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "install:all": "npm install && npm install --prefix 01-frontend-and-ui",
+    "dev": "concurrently --restart-tries -1 --restart-after 2000 -n API,WEB -c blue,magenta \"npm run dev:api\" \"npm run dev:web\"",
+    "dev:api": "node --watch 03-monolith-and-microservices/monolith/server.js",
+    "dev:web": "npm run dev --prefix 01-frontend-and-ui",
+    "build": "npm run build --prefix 01-frontend-and-ui",
+    "start": "npm run build && node 03-monolith-and-microservices/monolith/server.js",
+    "micro:seed": "node 03-monolith-and-microservices/microservices/seed.js --force",
+    "micro:start": "node 03-monolith-and-microservices/microservices/start-all.js",
+    "dev:micro": "concurrently -n MICRO,WEB -c cyan,magenta \"npm run micro:start\" \"npm run dev:web\"",
+    "test:all": "node scripts/test-all.mjs",
+    "test:api": "node backend/tests/smoke-test.mjs",
+    "test:admin": "node backend/tests/admin-smoke-test.mjs",
+    "test:unit": "node --test \"02-forecasting-model/tests/*.test.mjs\" \"04-reservation-quota-seat-allotment/tests/*.test.mjs\" \"05-redis-and-service-sync/tests/*.test.mjs\" \"07-payment-gateway/tests/*.test.mjs\"",
+    "test:razorpay": "node 07-payment-gateway/tests/razorpay-flow.e2e.mjs",
+    "test:ui": "node 01-frontend-and-ui/tests/ui.e2e.mjs",
+    "test:db": "node 06-er-diagram-and-database/tests/schema.e2e.mjs",
+    "test:resilience": "node 05-redis-and-service-sync/tests/resilience.e2e.mjs",
+    "db:reset": "node 06-er-diagram-and-database/src/resetDb.js",
+    "db:export-sql": "node 06-er-diagram-and-database/src/exportToSql.js",
+    "forecast:train": "node 02-forecasting-model/src/train.js",
+    "demo:record": "node scripts/record-demo.mjs",
+    "diagrams": "node scripts/render-diagrams.mjs"
+  },
+  "dependencies": {
+    "bcryptjs": "^3.0.3",
+    "cors": "^2.8.6",
+    "express": "^5.2.1",
+    "jsonwebtoken": "^9.0.3",
+    "redis": "^6.3.0",
+    "zod": "^4.6.4"
+  },
+  "devDependencies": {
+    "concurrently": "^10.0.5",
+    "playwright-core": "^1.63.0"
+  }
+}

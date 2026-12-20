@@ -1,0 +1,655 @@
+/* My Account, PNR enquiry, schedule, registration and service pages. */
+
+.page-header {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 18px;
+  color: var(--orange-500);
+}
+
+.narrow-page {
+  max-width: 900px;
+}
+
+.narrow-form {
+  max-width: 460px;
+}
+
+.account-page {
+  display: grid;
+  grid-template-columns: 260px 1fr;
+  gap: 20px;
+  align-items: start;
+}
+
+.account-sidebar {
+  position: sticky;
+  top: calc(var(--header-height) + 16px);
+  overflow: hidden;
+}
+
+.account-user {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 18px 16px;
+  background: linear-gradient(120deg, var(--blue-700), var(--blue-500));
+  color: #fff;
+}
+
+.account-user div {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.account-user strong {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.account-user .muted {
+  color: #d5e0f7;
+}
+
+.avatar {
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  background: var(--orange-500);
+  color: #fff;
+  font-weight: 800;
+  flex-shrink: 0;
+}
+
+.account-nav {
+  display: flex;
+  flex-direction: column;
+  padding: 8px;
+}
+
+.account-nav a {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: var(--radius-sm);
+  color: var(--gray-700);
+  font-weight: 600;
+}
+
+.account-nav a:hover {
+  background: var(--blue-50);
+  text-decoration: none;
+}
+
+.account-nav a.active {
+  background: var(--orange-50);
+  color: var(--orange-700);
+  box-shadow: inset 3px 0 0 var(--orange-500);
+}
+
+.account-content {
+  min-width: 0;
+}
+
+.account-heading {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.history-search {
+  width: min(320px, 100%);
+}
+
+.history-card {
+  padding: 16px 20px;
+}
+
+.history-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+  padding-bottom: 12px;
+  border-bottom: 1px dashed var(--gray-200);
+}
+
+.history-card-header h3 {
+  font-size: 1rem;
+  color: var(--blue-800);
+}
+
+.history-pnr {
+  color: var(--gray-900);
+  letter-spacing: 0.04em;
+}
+
+.history-card-body {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px;
+  padding-block: 12px;
+}
+
+.history-route {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+.history-route > div {
+  display: flex;
+  flex-direction: column;
+}
+
+.history-route strong {
+  font-size: 1.25rem;
+  color: var(--blue-800);
+}
+
+.history-meta {
+  display: flex;
+  gap: 24px;
+  margin: 0;
+}
+
+.history-meta dt {
+  font-size: 0.72rem;
+  color: var(--gray-500);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.history-meta dd {
+  margin: 0;
+  font-weight: 700;
+}
+
+.history-passengers {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 18px;
+  margin: 0 0 10px;
+  padding: 8px 12px;
+  list-style: none;
+  border-radius: var(--radius-sm);
+  background: var(--gray-100);
+  font-size: 0.8125rem;
+}
+
+.history-passengers li {
+  display: flex;
+  gap: 8px;
+}
+
+.passenger-status {
+  font-weight: 700;
+}
+
+.history-failure {
+  color: var(--red-700);
+  margin-bottom: 8px;
+}
+
+.history-card-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding-top: 10px;
+}
+
+.ticket-toolbar {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.cancel-summary {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 10px 14px;
+  border-radius: var(--radius-sm);
+  background: var(--blue-50);
+  font-size: 0.875rem;
+}
+
+.cancel-passengers {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  border: none;
+}
+
+.cancel-passenger {
+  align-items: center;
+  padding: 8px 12px;
+  border: 1px solid var(--gray-200);
+  border-radius: var(--radius-sm);
+}
+
+.cancel-passenger-name {
+  flex: 1;
+}
+
+.total-row td {
+  background: var(--gray-100);
+}
+
+/* PNR enquiry */
+.pnr-form {
+  display: flex;
+  align-items: flex-end;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.pnr-form .field {
+  flex: 1;
+}
+
+.pnr-input {
+  font-size: 1.25rem;
+  letter-spacing: 0.2em;
+  font-weight: 700;
+}
+
+.pnr-result {
+  margin-bottom: 18px;
+  overflow: hidden;
+}
+
+.pnr-result-head {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding: 14px 20px;
+  background: var(--blue-700);
+  color: #fff;
+}
+
+.pnr-result-head > div {
+  display: flex;
+  flex-direction: column;
+  margin-right: auto;
+}
+
+.pnr-result-head .muted {
+  color: #c9d6ef;
+}
+
+.pnr-number {
+  font-size: 1.5rem;
+  letter-spacing: 0.1em;
+}
+
+/* Light green reads on the navy header. */
+.pnr-result-head .pnr-live {
+  color: #9be7b0;
+}
+
+.pnr-flash {
+  display: inline-flex;
+  border-radius: 999px;
+}
+
+.pnr-track-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 6px;
+  font-weight: 700;
+  color: var(--blue-600);
+}
+
+.pnr-track-link:hover {
+  text-decoration: underline;
+}
+
+.pnr-journey {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 16px 20px;
+  border-bottom: 1px solid var(--gray-200);
+}
+
+.pnr-journey h2 {
+  font-size: 1.125rem;
+  color: var(--blue-800);
+}
+
+.pnr-route {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.pnr-route > div {
+  display: flex;
+  flex-direction: column;
+}
+
+.pnr-route strong {
+  font-size: 1.375rem;
+  color: var(--blue-800);
+}
+
+.pnr-help ul {
+  margin: 8px 0 0;
+  padding-left: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.pnr-help span {
+  font-weight: 700;
+}
+
+/* Train schedule */
+.schedule-form {
+  display: flex;
+  align-items: flex-end;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.schedule-form .field {
+  flex: 1;
+}
+
+/* Registration */
+.register-page {
+  max-width: 920px;
+}
+
+.register-intro {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 16px;
+  color: var(--orange-500);
+}
+
+.register-intro .btn-link {
+  font-size: inherit;
+}
+
+.register-steps {
+  justify-content: center;
+}
+
+.register-actions {
+  border-top: 1px solid var(--gray-200);
+}
+
+.input.no-icon {
+  padding-left: 12px;
+}
+
+/* Placeholder pages for other modules */
+.service-placeholder {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  padding: 40px 28px;
+  text-align: center;
+}
+
+.service-placeholder h1 {
+  font-size: 1.625rem;
+  color: var(--blue-700);
+}
+
+.service-placeholder p {
+  max-width: 560px;
+  color: var(--gray-600);
+}
+
+.service-placeholder-icon {
+  display: grid;
+  place-items: center;
+  width: 84px;
+  height: 84px;
+  border-radius: 50%;
+  background: var(--orange-100);
+  color: var(--orange-600);
+}
+
+.service-placeholder-actions {
+  justify-content: center;
+  margin-top: 8px;
+}
+
+.refund-rules {
+  width: 100%;
+  max-width: 640px;
+  padding: 16px 20px;
+  border-radius: var(--radius);
+  background: var(--blue-50);
+  text-align: left;
+}
+
+.refund-rules h2 {
+  font-size: 1rem;
+  color: var(--blue-800);
+}
+
+.refund-rules ul {
+  margin: 8px 0 0;
+  padding-left: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 0.875rem;
+}
+
+/* Login dialog, after the portal's: centred underlined title, ruled fields,
+   an orange SIGN IN and the two navy account buttons under it. */
+.login-dialog .modal-header {
+  position: relative;
+  justify-content: center;
+  padding: 18px 44px 6px;
+  background: #fff;
+}
+
+.login-dialog .modal-header h2 {
+  flex: none;
+  padding-bottom: 2px;
+  border-bottom: 2px solid var(--blue-700);
+  font-size: 1.625rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  color: var(--blue-700);
+}
+
+.login-dialog .modal-header .icon-button {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  width: 22px;
+  height: 22px;
+  border-radius: 2px;
+  background: var(--blue-700);
+  color: #fff;
+}
+
+.login-dialog .modal-header .icon-button svg {
+  width: 15px;
+  height: 15px;
+}
+
+.login-dialog .modal-body {
+  padding: 18px 16px 16px;
+}
+
+.login-form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.login-fields {
+  display: flex;
+  flex-direction: column;
+  border-top: 1px solid #e3e3e3;
+}
+
+.login-field {
+  position: relative;
+  border-bottom: 1px solid #e3e3e3;
+}
+
+.login-input {
+  width: 100%;
+  min-height: 44px;
+  padding: 10px 40px 10px 10px;
+  border: none;
+  background: transparent;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--field-ink);
+}
+
+.login-input::placeholder {
+  color: var(--field-ink);
+  font-weight: 700;
+  font-size: 0.8125rem;
+}
+
+.login-input:focus {
+  outline: none;
+  box-shadow: inset 0 -2px 0 var(--field-ink);
+}
+
+.login-eye {
+  position: absolute;
+  top: 50%;
+  right: 8px;
+  display: grid;
+  place-items: center;
+  padding: 4px;
+  border: none;
+  background: none;
+  color: #555;
+  transform: translateY(-50%);
+  cursor: pointer;
+}
+
+.login-forgot {
+  align-self: flex-start;
+  padding: 0;
+  border: none;
+  background: none;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  color: var(--blue-700);
+  cursor: pointer;
+}
+
+.login-forgot:hover {
+  text-decoration: underline;
+}
+
+.login-form .captcha .field-label {
+  font-size: 0.75rem;
+}
+
+.login-submit {
+  min-height: 40px;
+  background: #e5671d;
+  font-size: 0.9375rem;
+  font-weight: 700;
+}
+
+.login-submit:hover:not(:disabled) {
+  background: #cf5a14;
+}
+
+.login-actions {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 10px;
+  padding-top: 6px;
+  border-top: 1px solid #e3e3e3;
+}
+
+.login-actions .btn {
+  min-height: 38px;
+  border-radius: 1px;
+  font-size: 0.9375rem;
+  font-weight: 700;
+}
+
+.demo-hint {
+  padding: 8px 12px;
+  border-radius: var(--radius-sm);
+  background: var(--amber-50);
+  border: 1px dashed #f0c46b;
+  font-size: 0.8125rem;
+  color: #7a4600;
+  text-align: center;
+}
+
+@media (max-width: 900px) {
+  .account-page {
+    grid-template-columns: 1fr;
+  }
+
+  .account-sidebar {
+    position: static;
+  }
+
+  .account-nav {
+    flex-direction: row;
+    overflow-x: auto;
+  }
+
+  .account-nav a {
+    white-space: nowrap;
+  }
+}
+
+@media (max-width: 600px) {
+  .pnr-form,
+  .schedule-form {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .history-route {
+    gap: 10px;
+  }
+
+  .history-meta {
+    gap: 14px;
+    flex-wrap: wrap;
+  }
+
+  .pnr-route {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+  }
+
+  .pnr-route svg {
+    transform: rotate(90deg);
+  }
+}

@@ -1,0 +1,94 @@
+/* Live updates: the status badge and the highlight on values that just changed.
+   Shared by the passenger site and the staff console. */
+
+.live-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: var(--green-700);
+}
+
+.live-dot {
+  position: relative;
+  width: 8px;
+  height: 8px;
+  flex: none;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.live-badge.is-live .live-dot::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: currentColor;
+  animation: live-pulse 1.8s ease-out infinite;
+}
+
+.live-badge.is-connecting,
+.live-badge.is-reconnecting {
+  color: var(--amber-700);
+}
+
+.live-badge.is-offline {
+  color: var(--gray-500);
+}
+
+@keyframes live-pulse {
+  from {
+    transform: scale(1);
+    opacity: 0.55;
+  }
+  to {
+    transform: scale(2.8);
+    opacity: 0;
+  }
+}
+
+/* A value that just changed: a soft yellow wash that fades out. */
+@keyframes live-flash {
+  0%,
+  35% {
+    background-color: #fff1b8;
+  }
+  100% {
+    background-color: transparent;
+  }
+}
+
+/* For boxes with their own background: an outline that fades out. */
+@keyframes live-ring {
+  0%,
+  40% {
+    box-shadow: 0 0 0 3px #f5b800;
+  }
+  100% {
+    box-shadow: 0 0 0 3px transparent;
+  }
+}
+
+.is-updated,
+tr.is-updated > td {
+  animation: live-flash 2.6s ease-out;
+}
+
+.is-updated-ring {
+  animation: live-ring 2.6s ease-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .live-badge.is-live .live-dot::after {
+    animation: none;
+  }
+  .is-updated,
+  tr.is-updated > td,
+  .is-updated-ring {
+    animation-duration: 0.01s;
+  }
+}

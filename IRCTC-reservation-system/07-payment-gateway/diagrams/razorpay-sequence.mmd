@@ -1,0 +1,16 @@
+sequenceDiagram
+    autonumber
+    participant B as Browser
+    participant S as Payment service
+    participant Z as Razorpay
+    B->>S: POST /api/payments/initiate
+    S->>Z: POST /v1/orders (amount in paise)
+    Z-->>S: order_id
+    S-->>B: checkout { keyId, orderId, amount }
+    B->>Z: Razorpay Checkout (customer pays)
+    Z-->>B: razorpay_payment_id, razorpay_signature
+    B->>S: POST /api/payments/{id}/complete
+    S->>S: HMAC_SHA256(order_id|payment_id, key_secret) == signature?
+    S-->>B: booking with PNR (or INVALID_SIGNATURE)
+    Z->>S: POST /api/payments/webhook (payment.captured, signed)
+    S->>S: verify webhook signature → finalise if still INITIATED

@@ -1,0 +1,653 @@
+/* Design tokens, reset and shared building blocks (buttons, forms, cards). */
+
+:root {
+  --blue-950: #0f1f47;
+  --blue-900: #16295a;
+  --blue-800: #1a3163;
+  --blue-700: #213d77;
+  --blue-600: #2b4d91;
+  --blue-500: #3a63b8;
+  --blue-200: #c9d6ef;
+  --blue-100: #e7edf8;
+  --blue-50: #f3f6fc;
+  --orange-700: #c9530f;
+  --orange-600: #e8661a;
+  --orange-500: #fb792b;
+  --orange-100: #ffede1;
+  --orange-50: #fff7f1;
+  --green-700: #137333;
+  --green-600: #1a8f3c;
+  --green-50: #e7f5eb;
+  --amber-700: #a85d00;
+  --amber-500: #f0a020;
+  --amber-50: #fff5e3;
+  --red-700: #c5221f;
+  --red-600: #d93025;
+  --red-50: #fdecea;
+  --gray-900: #1b2433;
+  --gray-800: #273142;
+  --gray-700: #3d4859;
+  --gray-600: #525e70;
+  --gray-500: #6b7686;
+  --gray-400: #9aa3b0;
+  --gray-300: #cdd3dc;
+  --gray-200: #e2e6ec;
+  --gray-100: #f1f3f7;
+  --page-bg: #ffffff;
+  /* IRCTC field text and focus colour */
+  --field-ink: #082b71;
+  --field-line: #a9a9a9;
+  --surface: #ffffff;
+  --radius-sm: 4px;
+  --radius: 8px;
+  --radius-lg: 14px;
+  --shadow-sm: 0 1px 2px rgba(16, 24, 40, 0.06), 0 1px 3px rgba(16, 24, 40, 0.08);
+  --shadow: 0 6px 18px rgba(16, 24, 40, 0.1);
+  --shadow-lg: 0 18px 48px rgba(16, 24, 40, 0.22);
+  /* irctc.co.in renders in the platform sans-serif: Helvetica on macOS, Arial on Windows. */
+  --font: Helvetica, Arial, sans-serif;
+  --container: 1240px;
+  --header-height: 104px;
+  color-scheme: light;
+
+  /* Names used by the staff console (console.css), mapped onto the same IRCTC
+     palette so both surfaces share one brand: navy for structure, orange for
+     emphasis, greys for text and rules. */
+  --brand-950: var(--blue-950);
+  --brand-900: var(--blue-900);
+  --brand-800: var(--blue-800);
+  --brand-700: var(--blue-700);
+  --brand-600: var(--blue-600);
+  --brand-500: var(--blue-500);
+  --brand-400: #6f8dcc;
+  --brand-300: #a6badf;
+  --brand-200: var(--blue-200);
+  --brand-100: var(--blue-100);
+  --brand-50: var(--blue-50);
+  --accent-700: var(--orange-700);
+  --accent-600: var(--orange-600);
+  --accent-500: var(--orange-500);
+  --accent-300: #fdb483;
+  --accent-100: var(--orange-100);
+  --accent-50: var(--orange-50);
+  --ink-900: var(--gray-900);
+  --ink-800: var(--gray-800);
+  --ink-700: var(--gray-700);
+  --ink-600: var(--gray-600);
+  --ink-500: var(--gray-500);
+  --ink-400: var(--gray-400);
+  --ink-300: var(--gray-300);
+  --ink-200: var(--gray-200);
+  --ink-100: var(--gray-100);
+  --ink-50: #f7f8fb;
+  --paper: #eef1f6;
+  --surface-sunken: #f6f8fc;
+  --line: var(--gray-200);
+  --line-strong: var(--gray-300);
+  --link: var(--blue-600);
+  --green-500: #25924a;
+  --green-100: #d6eedd;
+  --amber-600: #c77700;
+  --amber-100: #fbe8c4;
+  --red-500: #e2483d;
+  --red-100: #f9d9d6;
+  --violet-600: #5b4bc4;
+  --violet-100: #e6e2fb;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace;
+  --tracking-caps: 0.04em;
+  --radius-pill: 999px;
+  --ring: 0 0 0 3px rgba(251, 121, 43, 0.35);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 16px;
+  -webkit-text-size-adjust: 100%;
+}
+
+html[data-font-scale='small'] {
+  font-size: 14.5px;
+}
+
+html[data-font-scale='large'] {
+  font-size: 17.5px;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font);
+  font-size: 0.9375rem;
+  line-height: 1.5;
+  color: var(--gray-900);
+  background: var(--page-bg);
+  -webkit-font-smoothing: antialiased;
+}
+
+img,
+svg {
+  max-width: 100%;
+}
+
+a {
+  color: var(--blue-600);
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  margin: 0;
+  line-height: 1.25;
+  color: var(--gray-900);
+}
+
+p {
+  margin: 0;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+:focus-visible {
+  outline: 3px solid rgba(251, 121, 43, 0.55);
+  outline-offset: 2px;
+}
+
+.container {
+  width: 100%;
+  max-width: var(--container);
+  margin-inline: auto;
+  padding-inline: 16px;
+}
+
+.page {
+  padding-block: 24px 48px;
+  min-height: 60vh;
+}
+
+.page-title {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--blue-700);
+}
+
+.page-subtitle {
+  color: var(--gray-600);
+  margin-top: 4px;
+}
+
+.visually-hidden {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.muted {
+  color: var(--gray-500);
+}
+
+.small {
+  font-size: 0.8125rem;
+}
+
+.nowrap {
+  white-space: nowrap;
+}
+
+.text-right {
+  text-align: right;
+}
+
+.text-center {
+  text-align: center;
+}
+
+.stack {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.spacer {
+  flex: 1;
+}
+
+/* Buttons ---------------------------------------------------------------- */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 42px;
+  padding: 8px 20px;
+  border: 1px solid transparent;
+  border-radius: var(--radius-sm);
+  font-weight: 600;
+  font-size: 0.9375rem;
+  letter-spacing: 0.01em;
+  cursor: pointer;
+  text-decoration: none;
+  transition: background-color 0.15s, border-color 0.15s, color 0.15s, box-shadow 0.15s;
+  white-space: nowrap;
+}
+
+.btn:hover {
+  text-decoration: none;
+}
+
+.btn:disabled,
+.btn[aria-disabled='true'] {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+
+.btn-primary {
+  background: var(--orange-500);
+  color: #fff;
+}
+
+.btn-primary:hover:not(:disabled) {
+  background: var(--orange-600);
+}
+
+.btn-secondary {
+  background: var(--blue-700);
+  color: #fff;
+}
+
+.btn-secondary:hover:not(:disabled) {
+  background: var(--blue-800);
+}
+
+.btn-outline {
+  background: #fff;
+  border-color: var(--blue-700);
+  color: var(--blue-700);
+}
+
+.btn-outline:hover:not(:disabled) {
+  background: var(--blue-50);
+}
+
+.btn-ghost {
+  background: transparent;
+  color: var(--blue-700);
+}
+
+.btn-ghost:hover:not(:disabled) {
+  background: var(--blue-50);
+}
+
+.btn-danger {
+  background: var(--red-600);
+  color: #fff;
+}
+
+.btn-danger:hover:not(:disabled) {
+  background: var(--red-700);
+}
+
+.btn-link {
+  background: none;
+  border: none;
+  padding: 0;
+  min-height: auto;
+  color: var(--blue-600);
+  font-weight: 600;
+}
+
+.btn-link:hover:not(:disabled) {
+  text-decoration: underline;
+}
+
+.btn-sm {
+  min-height: 34px;
+  padding: 4px 12px;
+  font-size: 0.8125rem;
+}
+
+.btn-lg {
+  min-height: 50px;
+  padding: 10px 28px;
+  font-size: 1.0625rem;
+}
+
+.btn-block {
+  width: 100%;
+}
+
+.icon-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+}
+
+.icon-button:hover {
+  background: rgba(33, 61, 119, 0.08);
+}
+
+/* Forms ------------------------------------------------------------------ */
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.field-label {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--gray-700);
+}
+
+.field-label .required {
+  color: var(--red-600);
+  margin-left: 2px;
+}
+
+.input,
+.select,
+.textarea {
+  width: 100%;
+  min-height: 40px;
+  padding: 8px 12px;
+  border: 1px solid var(--field-line);
+  border-radius: var(--radius-sm);
+  background: #fff;
+  font-size: 0.9375rem;
+  color: var(--field-ink);
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+
+.select {
+  appearance: none;
+  padding-right: 34px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23525e70' stroke-width='1.8' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 12px center;
+}
+
+.input:focus,
+.select:focus,
+.textarea:focus {
+  outline: none;
+  border-color: var(--field-ink);
+  box-shadow: 0 0 0 1px var(--field-ink);
+}
+
+.input::placeholder {
+  color: var(--gray-400);
+}
+
+.input[aria-invalid='true'],
+.select[aria-invalid='true'] {
+  border-color: var(--red-600);
+  background-color: #fffafa;
+}
+
+.input:disabled,
+.select:disabled {
+  background: var(--gray-100);
+  color: var(--gray-500);
+}
+
+.field-error {
+  color: var(--red-600);
+  font-size: 0.75rem;
+  font-weight: 500;
+}
+
+.field-hint {
+  color: var(--gray-500);
+  font-size: 0.75rem;
+}
+
+.input-group {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.input-group > .input,
+.input-group > .select {
+  padding-left: 40px;
+}
+
+.input-group > .input-icon {
+  position: absolute;
+  left: 12px;
+  color: var(--gray-500);
+  pointer-events: none;
+}
+
+.input-group > .input-action {
+  position: absolute;
+  right: 4px;
+}
+
+.check {
+  display: inline-flex;
+  align-items: flex-start;
+  gap: 8px;
+  font-size: 0.875rem;
+  cursor: pointer;
+  line-height: 1.35;
+}
+
+.check input {
+  width: 17px;
+  height: 17px;
+  margin: 1px 0 0;
+  accent-color: var(--blue-700);
+  flex-shrink: 0;
+}
+
+/* IRCTC's checkboxes: a pale blue box with a navy tick. */
+.check input[type='checkbox'] {
+  appearance: none;
+  width: 18px;
+  height: 18px;
+  margin: 0;
+  border: 1px solid #a9c8e6;
+  border-radius: 2px;
+  background: #def0fe no-repeat center / 12px 12px;
+  cursor: pointer;
+}
+
+.check input[type='checkbox']:checked {
+  border-color: var(--blue-700);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2 6.3l2.6 2.6L10 3.4' fill='none' stroke='%23213d77' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+}
+
+.check input[type='checkbox']:focus-visible {
+  outline: 2px solid var(--field-ink);
+  outline-offset: 1px;
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 16px;
+}
+
+/* Cards, sections -------------------------------------------------------- */
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--gray-200);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-sm);
+}
+
+.card-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 20px;
+  border-bottom: 1px solid var(--gray-200);
+}
+
+.card-title {
+  font-size: 1.0625rem;
+  font-weight: 700;
+  color: var(--blue-700);
+}
+
+.card-body {
+  padding: 20px;
+}
+
+.section-heading {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--blue-700);
+  margin-bottom: 12px;
+}
+
+.divider {
+  height: 1px;
+  background: var(--gray-200);
+  border: none;
+  margin: 16px 0;
+}
+
+/* Tables ----------------------------------------------------------------- */
+
+.table-wrap {
+  overflow-x: auto;
+  border: 1px solid var(--gray-200);
+  border-radius: var(--radius);
+  background: #fff;
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.875rem;
+}
+
+.table th {
+  background: var(--blue-50);
+  color: var(--blue-800);
+  font-weight: 700;
+  text-align: left;
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--gray-200);
+  white-space: nowrap;
+}
+
+.table td {
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--gray-100);
+  vertical-align: middle;
+}
+
+.table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.table tbody tr:hover td {
+  background: #fafbfd;
+}
+
+/* Devanagari text: prefer fonts with full Hindi coverage before the Latin stack. */
+[lang='hi'] {
+  font-family: 'Noto Sans Devanagari', 'Nirmala UI', 'Kohinoor Devanagari', 'Devanagari Sangam MN', Mangal, var(--font);
+}
+
+.devanagari {
+  font-family: 'Noto Sans Devanagari', 'Nirmala UI', 'Kohinoor Devanagari', 'Devanagari Sangam MN', Mangal, var(--font);
+}
+
+/* Shared utilities also used by the staff console ------------------------ */
+
+.tiny {
+  font-size: 0.6875rem;
+}
+
+.mono {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.num {
+  font-variant-numeric: tabular-nums;
+}
+
+.eyebrow {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: var(--tracking-caps);
+  text-transform: uppercase;
+  color: var(--gray-500);
+}
+
+.btn-accent {
+  background: var(--blue-700);
+  color: #fff;
+}
+
+.btn-accent:hover:not(:disabled) {
+  background: var(--blue-800);
+}
+
+.select-sm {
+  min-height: 34px;
+  padding-block: 4px;
+  padding-right: 30px;
+  font-size: 0.8125rem;
+}
+
+.chip[aria-pressed='true'],
+.chip.is-active {
+  background: var(--blue-700);
+  border-color: var(--blue-700);
+  color: #fff;
+}
+
+.badge-success { background: var(--green-50); color: var(--green-700); }
+.badge-warning { background: var(--amber-50); color: var(--amber-700); }
+.badge-danger { background: var(--red-50); color: var(--red-700); }
+.badge-info { background: var(--blue-100); color: var(--blue-700); }
+.badge-neutral { background: var(--gray-100); color: var(--gray-600); }

@@ -1,0 +1,19 @@
+sequenceDiagram
+    autonumber
+    participant S as Staff console
+    participant R as reservation-service
+    participant X as Redis
+    participant P as payment-service
+    participant C as console-service
+    S->>R: POST /api/admin/bookings/{pnr}/cancel
+    R->>R: release berth, promote RAC → CNF, WL → RAC
+    R->>X: XADD events booking.refund-due
+    R->>X: XADD events audit.recorded
+    R->>X: HSET data:bookings + PUBLISH data-changed
+    R-->>S: updated booking
+    X-->>P: XREADGROUP payment-service
+    P->>P: payment.refundAmount += refund
+    P->>X: XACK + HSET data:payments
+    X-->>C: XREADGROUP console-service
+    C->>C: store audit entry
+    X-->>R: payments replica: refund visible

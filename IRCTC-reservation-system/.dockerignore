@@ -1,0 +1,9 @@
+**/node_modules
+**/dist
+dev-files
+docs
+scripts
+*.pdf
+*.pptx
+06-er-diagram-and-database/data
+.git

@@ -1,0 +1,99 @@
+# The microservice deployment: Redis, a one-off seed job, five services and the gateway.
+#
+#   docker compose -f 05-redis-and-service-sync/docker-compose.yml up --build
+#   open http://localhost:5050
+#
+# Every service runs the same image with a different command, has its own data
+# file on the service-data volume, and shares nothing with the others but Redis.
+
+name: irctc
+
+x-service: &service
+  image: irctc-junction
+  build:
+    context: ..
+    dockerfile: 05-redis-and-service-sync/docker/Dockerfile
+  restart: unless-stopped
+  environment: &environment
+    SYNC_DRIVER: redis
+    REDIS_URL: redis://redis:6379
+    JWT_SECRET: ${JWT_SECRET:-change-me-before-any-real-use}
+    INTERNAL_TOKEN: ${INTERNAL_TOKEN:-change-me-too}
+    MICRO_DATA_DIR: /data
+    USER_SERVICE_URL: http://user-service:5101
+    RESERVATION_SERVICE_URL: http://reservation-service:5102
+    PAYMENT_SERVICE_URL: http://payment-service:5103
+    FORECAST_SERVICE_URL: http://forecast-service:5104
+    CONSOLE_SERVICE_URL: http://console-service:5105
+    PAYMENT_GATEWAY: ${PAYMENT_GATEWAY:-mock}
+    CAPTCHA_DEBUG: ${CAPTCHA_DEBUG:-0}   # 1 only for the automated tests
+  volumes:
+    - service-data:/data
+  depends_on:
+    redis:
+      condition: service_healthy
+    seed:
+      condition: service_completed_successfully
+
+services:
+  redis:
+    image: redis:7-alpine
+    command: ["redis-server", "--appendonly", "yes"]
+    volumes:
+      - redis-data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 2s
+      timeout: 2s
+      retries: 15
+
+  # Builds each service's data file once (skipped when they exist) and prepares the event stream.
+  seed:
+    <<: *service
+    restart: "no"
+    command: ["node", "03-monolith-and-microservices/microservices/seed.js"]
+    depends_on:
+      redis:
+        condition: service_healthy
+
+  user-service:
+    <<: *service
+    command: ["node", "03-monolith-and-microservices/microservices/user-service/server.js"]
+
+  reservation-service:
+    <<: *service
+    command: ["node", "03-monolith-and-microservices/microservices/reservation-service/server.js"]
+
+  payment-service:
+    <<: *service
+    command: ["node", "03-monolith-and-microservices/microservices/payment-service/server.js"]
+    environment:
+      <<: *environment
+      RESERVATION_URL: http://reservation-service:5102
+
+  forecast-service:
+    <<: *service
+    command: ["node", "03-monolith-and-microservices/microservices/forecast-service/server.js"]
+
+  console-service:
+    <<: *service
+    command: ["node", "03-monolith-and-microservices/microservices/console-service/server.js"]
+
+  gateway:
+    <<: *service
+    command: ["node", "03-monolith-and-microservices/microservices/gateway/server.js"]
+    environment:
+      <<: *environment
+      GATEWAY_PORT: "5050"
+    ports:
+      - "${GATEWAY_HOST_PORT:-5050}:5050"
+    depends_on:
+      - user-service
+      - reservation-service
+      - payment-service
+      - forecast-service
+      - console-service
+
+volumes:
+  redis-data:
+  service-data:

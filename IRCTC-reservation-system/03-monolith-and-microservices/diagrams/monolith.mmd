@@ -1,0 +1,15 @@
+flowchart TB
+    B(["Browser"]) -->|"http://localhost:5050"| APP
+    subgraph APP["One Node.js process — monolith/server.js"]
+        direction TB
+        RT["routes.js: every /api route"]
+        RT --> ACC["account<br/>backend/src/account"]
+        RT --> RES["reservation<br/>04-…/src"]
+        RT --> PAY["payment<br/>07-…/src"]
+        RT --> FC["forecast<br/>02-…/src"]
+        RT --> CON["console<br/>backend/src/staff-console"]
+        PAY -->|"function call"| RES
+        RES -.->|"in-memory events"| PAY
+        RES -.-> CON
+    end
+    APP --> DB[("db.json<br/>all collections")]
