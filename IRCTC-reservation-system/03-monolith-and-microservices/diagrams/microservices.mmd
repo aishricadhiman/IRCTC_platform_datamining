@@ -1,0 +1,14 @@
+flowchart TB
+    B(["Browser"]) -->|"http://localhost:5050 — same URLs as the monolith"| GW["API gateway :5050<br/>routes by URL prefix · rate limit · cache · health"]
+    subgraph SVC["Services — each its own process and data file"]
+        direction LR
+        US["user-service :5101<br/>owns users, masterPassengers"]
+        RS["reservation-service :5102<br/>owns bookings, inventory,<br/>charts, trains"]
+        PS["payment-service :5103<br/>owns payments"]
+        FS["forecast-service :5104<br/>owns forecastObservations"]
+        CS["console-service :5105<br/>owns announcements, auditLog"]
+    end
+    GW --> US & RS & PS & FS & CS
+    PS -->|"HTTP /internal (payment-start, payment-result)"| RS
+    SVC <==>|"events · replicas · locks · access list · model registry"| R[("Redis")]
+    GW -.->|"rate limit · cache"| R

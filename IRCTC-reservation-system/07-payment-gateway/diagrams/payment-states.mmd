@@ -1,0 +1,11 @@
+stateDiagram-v2
+    [*] --> INITIATED: POST /payments/initiate<br/>gateway.createOrder
+    INITIATED --> ABANDONED: another attempt started
+    INITIATED --> FAILED: declined / hold expired
+    INITIATED --> SUCCESS: verified, berths allotted
+    INITIATED --> REFUNDED: verified, but no berth left
+    SUCCESS --> SUCCESS: refund due recorded<br/>(refundStatus PENDING)
+    SUCCESS --> REFUNDED: staff settle refund
+    FAILED --> [*]
+    ABANDONED --> [*]
+    REFUNDED --> [*]

@@ -1,0 +1,14 @@
+node_modules/
+dist/
+.env
+.env.local
+06-er-diagram-and-database/data/db.json
+06-er-diagram-and-database/data/*.tmp
+06-er-diagram-and-database/data/*.corrupt-*
+.DS_Store
+*.log
+
+# local build/test work files, not part of the submission
+dev-files/
+06-er-diagram-and-database/data/export.sql
+06-er-diagram-and-database/data/services/

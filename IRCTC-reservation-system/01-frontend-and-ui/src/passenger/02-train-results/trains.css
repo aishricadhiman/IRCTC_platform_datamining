@@ -1,0 +1,888 @@
+/* Train list: the navy Modify Search band, Refine Results panel, results bar and
+   train cards with class boxes and date-wise availability, after the portal. */
+
+/* Modify search band ----------------------------------------------------- */
+
+.modify-search-wrap {
+  background: var(--blue-700);
+  margin: 0 15px;
+  padding: 12px 0 10px;
+}
+
+.modify-search {
+  max-width: 1210px;
+  margin-inline: auto;
+  padding-inline: 16px;
+}
+
+.modify-search-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) 30px minmax(0, 1.2fr) minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1fr) auto;
+  align-items: start;
+  gap: 8px;
+}
+
+.modify-search .input,
+.modify-search .select {
+  min-height: 38px;
+  border-color: #fff;
+  font-size: 0.9375rem;
+}
+
+.modify-search .swap-button {
+  align-self: center;
+  margin-top: 1px;
+  width: 26px;
+  height: 26px;
+  background: #fff;
+}
+
+.modify-search .field-error {
+  color: #ffd2cc;
+}
+
+.modify-search-submit {
+  min-height: 40px;
+  min-width: 196px;
+  padding-inline: 24px;
+  font-size: 1.125rem;
+  font-weight: 700;
+  border-radius: 0;
+}
+
+.modify-search-checks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 40px;
+  margin-top: 12px;
+}
+
+.modify-search-checks .check {
+  color: #fff;
+}
+
+.modify-search .book-ticket-note {
+  color: #ffe0c6;
+}
+
+/* Page layout ------------------------------------------------------------ */
+
+.train-list-body {
+  padding: 16px 15px 48px;
+}
+
+.train-list-layout {
+  display: grid;
+  grid-template-columns: 352px minmax(0, 1fr);
+  gap: 30px;
+  align-items: start;
+}
+
+.filter-column {
+  position: sticky;
+  top: calc(var(--header-height) + 12px);
+}
+
+/* Refine results ---------------------------------------------------------- */
+
+.filter-panel {
+  border: 1px solid #cacaca;
+  background: #fff;
+  max-height: calc(100vh - var(--header-height) - 28px);
+  overflow-y: auto;
+}
+
+.filter-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 14px;
+  background: #f4f4f4;
+  border-bottom: 1px solid #cacaca;
+}
+
+.filter-header h2 {
+  font-size: 0.9375rem;
+  font-weight: 700;
+  color: #000;
+}
+
+.filter-remove {
+  padding: 0;
+  border: none;
+  background: none;
+  font-size: 0.9375rem;
+  font-weight: 700;
+  color: var(--orange-500);
+  cursor: pointer;
+}
+
+.filter-remove:hover {
+  text-decoration: underline;
+}
+
+.available-toggle {
+  display: flex;
+  margin: 0;
+  padding: 12px 16px;
+  font-size: 0.875rem;
+  font-weight: 700;
+  color: #000;
+  border-bottom: 1px solid #cacaca;
+}
+
+.filter-section + .filter-section {
+  border-top: 10px solid #f7f7f7;
+}
+
+.filter-section-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 16px;
+  background: #f4f4f4;
+  border-block: 1px solid #cacaca;
+}
+
+.filter-section-head h3 {
+  flex: 1;
+  font-size: 0.875rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  color: #333;
+}
+
+.filter-select-all {
+  padding: 1px 8px;
+  border: none;
+  background: #d2effc;
+  font-size: 0.875rem;
+  color: #333;
+  cursor: pointer;
+}
+
+.filter-select-all:hover {
+  background: #bfe6f9;
+}
+
+.filter-collapse {
+  display: grid;
+  place-items: center;
+  padding: 2px;
+  border: none;
+  background: none;
+  color: #888;
+  cursor: pointer;
+}
+
+.filter-collapse.closed svg {
+  transform: rotate(180deg);
+}
+
+.filter-section-body {
+  padding: 14px 14px 16px;
+}
+
+.filter-checks {
+  display: grid;
+  gap: 12px;
+}
+
+.filter-checks.two-col {
+  grid-template-columns: 1fr 1fr;
+  gap: 12px 8px;
+}
+
+.filter-checks .check {
+  align-items: center;
+  font-size: 0.875rem;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  color: #000;
+}
+
+.type-swatch {
+  width: 12px;
+  height: 18px;
+  flex: none;
+}
+
+.slot-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4px;
+}
+
+.slot-button {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1px;
+  padding: 6px 4px;
+  border: 1px solid var(--blue-700);
+  background: var(--blue-700);
+  color: #fff;
+  font-size: 0.9375rem;
+  font-weight: 700;
+  line-height: 1.3;
+  cursor: pointer;
+}
+
+.slot-button:hover {
+  background: var(--blue-800);
+}
+
+.slot-button[aria-pressed='true'] {
+  background: var(--orange-500);
+  border-color: var(--orange-500);
+}
+
+/* Results bar ------------------------------------------------------------ */
+
+.results-column {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  min-width: 0;
+}
+
+.results-header {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.results-title {
+  padding: 2px 4px;
+  border: 1px solid #21417f;
+  font-size: 1.125rem;
+  font-weight: 400;
+  line-height: 1.4;
+  color: #000;
+}
+
+.results-title strong {
+  font-weight: 700;
+}
+
+.results-title svg {
+  vertical-align: -3px;
+}
+
+.results-controls {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.sort-select {
+  min-height: 40px;
+  padding: 6px 34px 6px 12px;
+  border: none;
+  border-radius: 0;
+  background: var(--blue-700) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23fff' stroke-width='1.8' fill='none' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat right 12px center;
+  color: #fff;
+  font-size: 0.9375rem;
+  font-weight: 700;
+  appearance: none;
+  cursor: pointer;
+}
+
+.sort-select option {
+  background: #fff;
+  color: #000;
+}
+
+.day-nav {
+  display: flex;
+  gap: 6px;
+  margin-left: auto;
+}
+
+.day-nav-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  min-height: 42px;
+  padding: 6px 8px;
+  border: 1px solid #c8c8c8;
+  background: #f5f5f5;
+  color: #000;
+  font-size: 0.9375rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.day-nav-button:hover:not(:disabled) {
+  background: #eaeaea;
+}
+
+.day-nav-button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.filter-toggle {
+  display: none;
+}
+
+.results-note {
+  font-size: 0.8125rem;
+  color: #555;
+}
+
+/* Train card ------------------------------------------------------------- */
+
+.train-card {
+  position: relative;
+  border: 1px solid #cacaca;
+  background: #fff;
+  overflow: hidden;
+}
+
+.train-flag {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 0;
+  height: 0;
+  border-top: 20px solid transparent;
+  border-right: 20px solid transparent;
+}
+
+.train-card-header {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  align-items: center;
+  gap: 8px 32px;
+  padding: 10px 15px;
+  background: #f5f5f5;
+}
+
+.train-card-header h3 {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: #000;
+}
+
+.runs-on {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 1rem;
+  white-space: nowrap;
+  color: #000;
+}
+
+.runs-on > span:first-child {
+  margin-right: 4px;
+}
+
+.runs-on-day {
+  color: #bbb;
+}
+
+.runs-on-day.on {
+  color: #000;
+}
+
+.train-schedule-link {
+  padding: 0;
+  border: none;
+  background: none;
+  font-size: 1.0625rem;
+  font-weight: 700;
+  color: #478be3;
+  cursor: pointer;
+}
+
+.train-schedule-link:hover {
+  text-decoration: underline;
+}
+
+.train-card-links {
+  display: inline-flex;
+  align-items: center;
+  gap: 20px;
+}
+
+/* Set by staff in the console; arrives live. */
+.train-status-tag {
+  display: inline-block;
+  margin-left: 10px;
+  padding: 2px 8px;
+  border-radius: 3px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  vertical-align: 3px;
+  color: #fff;
+}
+
+.train-status-tag.is-cancelled {
+  background: var(--red-700);
+}
+
+.train-status-tag.is-diverted {
+  background: var(--amber-700);
+}
+
+.train-status-banner {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 12px;
+  padding: 8px 12px;
+  border-radius: 4px;
+  font-weight: 600;
+  animation: live-ring 2.6s ease-out;
+}
+
+.train-status-banner.is-cancelled {
+  background: var(--red-50);
+  color: var(--red-700);
+}
+
+.train-status-banner.is-diverted {
+  background: var(--amber-50);
+  color: var(--amber-700);
+}
+
+.train-card.is-cancelled .train-timeline {
+  opacity: 0.55;
+  text-decoration: line-through;
+}
+
+.train-card-body {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 14px 15px 16px;
+}
+
+.train-timeline {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: center;
+  gap: 16px;
+  font-size: 1.125rem;
+  color: #000;
+}
+
+.train-point.end {
+  text-align: right;
+}
+
+.train-time {
+  font-size: 1.375rem;
+  font-weight: 700;
+}
+
+.train-sep {
+  font-weight: 700;
+}
+
+.train-duration {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 1rem;
+}
+
+.train-duration-line {
+  width: 40px;
+  height: 1px;
+  background: #555;
+}
+
+.train-alt-date {
+  margin-top: -8px;
+  font-size: 0.8125rem;
+  font-weight: 700;
+  color: var(--orange-700);
+}
+
+.class-boxes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.class-box {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  min-width: 178px;
+  padding: 8px 12px;
+  border: 1px solid #e1e1e1;
+  border-radius: 4px;
+  background: #fafafa;
+  color: #000;
+  text-align: left;
+  cursor: pointer;
+}
+
+.class-box:hover {
+  border-color: var(--blue-700);
+}
+
+.class-box-name {
+  font-size: 1rem;
+}
+
+.class-box-status {
+  font-size: 0.9375rem;
+  font-weight: 700;
+}
+
+.class-box-fare {
+  font-size: 0.875rem;
+  color: #333;
+}
+
+.availability-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.class-strip {
+  display: flex;
+  align-items: flex-end;
+  flex-wrap: wrap;
+  border-bottom: 1px solid #ddd;
+}
+
+.class-strip-tab {
+  padding: 6px 20px 5px;
+  border: none;
+  border-bottom: 3px solid transparent;
+  background: none;
+  font-size: 1rem;
+  font-weight: 700;
+  color: #000;
+  cursor: pointer;
+}
+
+.class-strip-tab.selected {
+  border-bottom-color: var(--orange-500);
+}
+
+.class-strip-close {
+  display: grid;
+  place-items: center;
+  margin: 0 4px 4px auto;
+  padding: 2px;
+  border: none;
+  background: none;
+  color: #000;
+  cursor: pointer;
+}
+
+.availability-days {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 6px;
+}
+
+.availability-day {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  min-height: 70px;
+  padding: 8px 12px;
+  border: 1px solid #e1e1e1;
+  border-radius: 4px;
+  background: #fafafa;
+  color: #000;
+  text-align: left;
+  cursor: pointer;
+}
+
+.availability-day.skeleton {
+  border: none;
+}
+
+.availability-day:hover {
+  border-color: var(--blue-700);
+}
+
+.availability-day.selected {
+  border: 2px solid var(--blue-700);
+  padding: 7px 11px;
+  background: #eef5ff;
+}
+
+.day-date {
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.day-status {
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.day-prediction {
+  font-size: 0.75rem;
+  color: #555;
+}
+
+.ntes-note {
+  padding-left: 8px;
+  font-size: 0.9375rem;
+  font-weight: 700;
+  color: #000;
+}
+
+.ntes-note a {
+  color: #2d56a6;
+}
+
+.train-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.book-now {
+  min-height: 44px;
+  min-width: 96px;
+  padding: 6px 10px;
+  border: 1px solid var(--orange-500);
+  border-radius: 3px;
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.book-now:disabled {
+  opacity: 1;
+  background: #fdc9aa;
+  color: #fff;
+}
+
+.other-dates {
+  min-height: 44px;
+  padding: 6px 10px;
+  border: 1px solid #a3a3a3;
+  border-radius: 0;
+  background: #f5f5f5;
+  color: #000;
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.other-dates:hover {
+  background: #eaeaea;
+}
+
+.train-fare {
+  margin-left: 6px;
+  font-size: 1.125rem;
+  font-weight: 700;
+  color: #000;
+}
+
+.fare-info {
+  display: grid;
+  place-items: center;
+  padding: 2px;
+  border: none;
+  background: none;
+  color: #000;
+  cursor: pointer;
+}
+
+.availability-updated {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-left: auto;
+  padding: 0;
+  border: none;
+  background: none;
+  font-size: 1.0625rem;
+  color: #000;
+  cursor: pointer;
+}
+
+.fare-breakup {
+  display: grid;
+  gap: 6px;
+  max-width: 420px;
+  margin: 0;
+  padding: 12px 14px;
+  border: 1px solid #e1e1e1;
+  background: #fafafa;
+  font-size: 0.875rem;
+}
+
+.fare-breakup > div {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.fare-breakup dt {
+  color: #333;
+}
+
+.fare-breakup dd {
+  margin: 0;
+  font-weight: 600;
+}
+
+.fare-breakup .total {
+  padding-top: 6px;
+  border-top: 1px dashed #c8c8c8;
+  font-weight: 700;
+  color: var(--blue-800);
+}
+
+.rotate {
+  transform: rotate(180deg);
+}
+
+/* Train schedule --------------------------------------------------------- */
+
+.schedule-summary {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.schedule-summary h3 {
+  font-size: 1.125rem;
+  color: var(--blue-800);
+}
+
+.schedule-summary-meta {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 6px;
+}
+
+.schedule-table tr.highlight td {
+  background: var(--orange-50);
+  font-weight: 600;
+}
+
+/* Responsive ------------------------------------------------------------- */
+
+@media (max-width: 1180px) {
+  .modify-search-row {
+    grid-template-columns: minmax(0, 1fr) 30px minmax(0, 1fr) repeat(3, minmax(0, 1fr));
+  }
+
+  .modify-search-submit {
+    grid-column: 1 / -1;
+  }
+
+  .train-list-layout {
+    grid-template-columns: 300px minmax(0, 1fr);
+    gap: 20px;
+  }
+
+  .train-card-header {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+
+  .train-card-header .runs-on {
+    grid-row: 2;
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 900px) {
+  .modify-search-wrap {
+    margin: 0;
+  }
+
+  .modify-search-row {
+    grid-template-columns: minmax(0, 1fr) 30px minmax(0, 1fr);
+  }
+
+  .train-list-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .filter-column {
+    position: static;
+    display: none;
+  }
+
+  .filter-column.open {
+    display: block;
+  }
+
+  .filter-panel {
+    max-height: none;
+  }
+
+  .filter-toggle {
+    display: inline-flex;
+  }
+
+  .train-timeline {
+    grid-template-columns: 1fr;
+    gap: 4px;
+  }
+
+  .train-point.end {
+    text-align: left;
+  }
+
+  .train-duration-line {
+    width: 20px;
+  }
+}
+
+@media (max-width: 600px) {
+  .train-list-body {
+    padding-inline: 10px;
+  }
+
+  .modify-search-row {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .modify-search .swap-button {
+    justify-self: end;
+    transform: rotate(90deg);
+  }
+
+  .day-nav {
+    margin-left: 0;
+  }
+
+  .train-card-header h3 {
+    font-size: 1.0625rem;
+  }
+
+  .train-timeline {
+    font-size: 1rem;
+  }
+
+  .class-box {
+    min-width: calc(50% - 3px);
+  }
+
+  .availability-days {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .availability-updated {
+    margin-left: 0;
+  }
+
+  .schedule-summary-meta {
+    align-items: flex-start;
+  }
+}

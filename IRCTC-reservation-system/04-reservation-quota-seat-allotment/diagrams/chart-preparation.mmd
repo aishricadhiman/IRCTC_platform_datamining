@@ -1,0 +1,7 @@
+flowchart TD
+    S(["Prepare chart: train + date"]) --> C["for each class"]
+    C --> O["1. chart every other quota on its own berths<br/>free berth → RAC first, then WL"]
+    O --> R["2. quota release<br/>unsold berths of TQ, PT, LD, SS, HP,<br/>RL, PQ, RS → general quota"]
+    R --> G["3. chart the general quota<br/>RAC → CNF, WL → CNF, WL → RAC"]
+    G --> D["4. still waitlisted → dropped,<br/>full refund (booking.refund-due)"]
+    D --> E["5. publish chart.prepared<br/>real outcomes → forecasting model"]

@@ -1,0 +1,12 @@
+flowchart LR
+    H["01-search<br/>HomePage · SearchForm"] --> T["02-train-results<br/>TrainListPage · TrainCard<br/>availability + forecast %"]
+    T -->|"Book now"| G{"signed in?"}
+    G -- no --> L["03-sign-in<br/>LoginModal · RegisterPage"]
+    L --> B
+    G -- yes --> B["04-booking<br/>PassengerDetailsPage<br/>ReviewJourneyPage + captcha"]
+    B -->|"booking held"| P["05-payment<br/>PaymentPage · MockGateway"]
+    P -->|"failed"| B
+    P -->|"paid"| C["06-ticket<br/>ConfirmationPage · TicketView"]
+    C --> M["07-manage-trips<br/>bookings · cancel · PNR<br/>travellers · profile"]
+    S["staff-console<br/>/console"] -.->|"same API"| API[("/api")]
+    H & T & B & P & C & M -.-> API

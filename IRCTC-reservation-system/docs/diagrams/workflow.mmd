@@ -1,0 +1,13 @@
+flowchart LR
+    U(["Passenger / staff"]) --> F["01 Frontend and UI<br/>search, book, pay, manage"]
+    F -->|"/api"| A["03 Architecture<br/>monolith or gateway + services"]
+    A --> R["04 Reservation<br/>quota bucket, seat pool,<br/>CNF / RAC / WL"]
+    R -->|"waitlisted?"| M["02 Forecasting<br/>chance of confirmation"]
+    M --> R
+    R -->|"hold 15 min"| P["07 Payment gateway<br/>order, verify, finalise"]
+    P -->|"allot berths"| R
+    R <-->|"events, locks,<br/>replicas"| S["05 Redis sync"]
+    P <--> S
+    R --> D[("06 Database<br/>ER model, per-service data")]
+    P --> D
+    S -.->|"chart outcomes"| M

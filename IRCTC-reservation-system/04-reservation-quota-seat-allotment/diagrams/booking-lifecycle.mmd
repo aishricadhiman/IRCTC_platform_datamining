@@ -1,0 +1,14 @@
+stateDiagram-v2
+    [*] --> PENDING_PAYMENT: create booking<br/>(captcha, 15-min hold)
+    PENDING_PAYMENT --> PAYMENT_FAILED: bank declined
+    PAYMENT_FAILED --> PENDING_PAYMENT: retry payment
+    PENDING_PAYMENT --> EXPIRED: hold runs out
+    PAYMENT_FAILED --> EXPIRED: hold runs out
+    PENDING_PAYMENT --> BOOKED: paid → berths allotted<br/>CNF / RAC / WL + PNR
+    PENDING_PAYMENT --> FAILED: paid, no berth<br/>(refunded)
+    BOOKED --> PARTIALLY_CANCELLED: cancel some passengers
+    BOOKED --> CANCELLED: cancel all / WL dropped at chart
+    PARTIALLY_CANCELLED --> CANCELLED: cancel the rest
+    EXPIRED --> [*]
+    FAILED --> [*]
+    CANCELLED --> [*]

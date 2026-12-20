@@ -1,0 +1,10 @@
+flowchart TD
+    Q{"Quota chosen"} -->|"TQ, PT, LD, SS, HP"| OWN["That quota's own pool<br/>TQWL · no WL for PT · WL"]
+    Q -->|"GN (general)"| F{"Boarding station?"}
+    F -->|"train's origin"| T1{"Destination?"}
+    T1 -->|"terminus or a<br/>remote location"| GN["GN pool → GNWL"]
+    T1 -->|"a roadside station"| PQ1["PQ pool → PQWL"]
+    F -->|"a remote location<br/>(longest halt)"| RL["RL-&lt;station&gt; pool → RLWL"]
+    F -->|"a roadside station"| T2{"Destination?"}
+    T2 -->|"terminus"| RS["RS pool → RSWL"]
+    T2 -->|"another intermediate"| PQ2["PQ pool → PQWL"]

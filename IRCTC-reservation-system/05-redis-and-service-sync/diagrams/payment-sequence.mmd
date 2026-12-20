@@ -1,0 +1,22 @@
+sequenceDiagram
+    autonumber
+    participant B as Browser
+    participant G as Gateway
+    participant P as payment-service
+    participant R as reservation-service
+    participant X as Redis
+    B->>G: POST /api/payments/{id}/complete
+    G->>P: proxy (x-served-by: payment-service)
+    P->>X: SET lock:payment:{id} NX PX 10000
+    P->>P: verify with gateway adapter
+    P->>R: POST /internal/bookings/{id}/payment-result
+    R->>X: SET lock:pool:{train|date|class|bucket} NX
+    R->>R: allot berths (CNF / RAC / WL), issue PNR
+    R->>X: release pool lock (Lua compare-and-delete)
+    R-->>P: { state: CONFIRMED, booking }
+    P->>P: payment.status = SUCCESS, save
+    P->>X: HSET data:payments + PUBLISH data-changed
+    X-->>R: replica of payments updated
+    P->>X: release payment lock
+    P-->>G: { payment, booking }
+    G-->>B: ticket with PNR

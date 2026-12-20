@@ -1,0 +1,488 @@
+/* Track your train: status banner, progress bar and the route timeline. */
+
+.rs-running-now {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 18px;
+}
+
+.rs-running-now-label {
+  font-weight: 700;
+  color: var(--gray-700);
+}
+
+.rs-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border: 1px solid var(--blue-200);
+  border-radius: 999px;
+  background: #fff;
+  color: var(--blue-700);
+  font-size: 0.85rem;
+  cursor: pointer;
+}
+
+.rs-chip:hover {
+  border-color: var(--blue-600);
+  background: var(--blue-50);
+}
+
+.rs-chip-delay {
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+.rs-card {
+  overflow: hidden;
+}
+
+.rs-head {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 16px 20px;
+  background: var(--blue-700);
+  color: #fff;
+}
+
+.rs-head-title {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin-right: auto;
+}
+
+.rs-head-title h2 {
+  font-size: 1.3rem;
+  color: #fff;
+}
+
+.rs-head-title span {
+  color: #c9d6ef;
+  font-size: 0.9rem;
+}
+
+.rs-head .rs-live {
+  color: #9be7b0;
+}
+
+.rs-runs {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 20px 0;
+}
+
+.rs-runs-label {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--gray-600);
+}
+
+.rs-run {
+  padding: 5px 12px;
+  border: 1px solid var(--gray-300);
+  border-radius: 999px;
+  background: #fff;
+  font-size: 0.85rem;
+  cursor: pointer;
+}
+
+.rs-run.is-active {
+  border-color: var(--blue-700);
+  background: var(--blue-700);
+  color: #fff;
+  font-weight: 700;
+}
+
+.rs-card .train-status-banner {
+  margin: 12px 20px 0;
+}
+
+.rs-status {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin: 14px 20px 0;
+  padding: 14px 16px;
+  border-radius: 6px;
+  border: 1px solid transparent;
+}
+
+.rs-status > div {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin-right: auto;
+}
+
+.rs-status-title {
+  font-size: 1.15rem;
+}
+
+.rs-status-text {
+  color: var(--gray-700);
+}
+
+.rs-status-ok {
+  background: var(--green-50);
+  border-color: #b9e2c5;
+}
+
+.rs-status-warn {
+  background: var(--amber-50);
+  border-color: #f2d49b;
+}
+
+.rs-status-bad {
+  background: var(--red-50);
+  border-color: #f3b9b4;
+}
+
+.rs-status-idle,
+.rs-status-none {
+  background: var(--blue-50);
+  border-color: var(--blue-200);
+}
+
+.rs-status-delay {
+  font-size: 1rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.rs-delay-ok {
+  color: var(--green-700);
+}
+
+.rs-delay-warn {
+  color: var(--amber-700);
+}
+
+.rs-delay-bad {
+  color: var(--red-700);
+}
+
+.rs-progress {
+  margin: 18px 20px 0;
+}
+
+.rs-progress-bar {
+  position: relative;
+  height: 8px;
+  border-radius: 999px;
+  background: var(--gray-200);
+}
+
+.rs-progress-fill {
+  position: absolute;
+  inset: 0 auto 0 0;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--green-600), var(--orange-500));
+  transition: width 1s linear;
+}
+
+.rs-progress-train {
+  position: absolute;
+  top: 50%;
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--orange-500);
+  color: #fff;
+  box-shadow: 0 0 0 3px #fff, var(--shadow-sm);
+  transform: translate(-50%, -50%);
+  transition: left 1s linear;
+}
+
+.rs-progress-legend {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 10px;
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--gray-600);
+}
+
+.rs-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin: 16px 20px 6px;
+}
+
+.rs-updated {
+  margin-left: auto;
+}
+
+/* Timeline: stops and the stretches of track between them. */
+.rs-timeline {
+  list-style: none;
+  margin: 8px 0 0;
+  padding: 0 20px 8px;
+}
+
+.rs-stop,
+.rs-segment {
+  display: grid;
+  grid-template-columns: 40px minmax(0, 1fr) 96px 96px 112px;
+  align-items: center;
+  column-gap: 12px;
+}
+
+.rs-stop {
+  min-height: 60px;
+  border-radius: 6px;
+}
+
+.rs-stop.is-current {
+  background: var(--orange-50);
+}
+
+.rs-stop.is-next {
+  background: var(--blue-50);
+}
+
+.rs-rail {
+  position: relative;
+  align-self: stretch;
+  display: grid;
+  place-items: center;
+}
+
+/* The track runs through each stop's dot and joins the stretches above and below. */
+.rs-stop .rs-rail::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 4px;
+  transform: translateX(-50%);
+  background: var(--gray-300);
+}
+
+.rs-stop.is-passed .rs-rail::before {
+  background: var(--green-600);
+}
+
+.rs-stop.is-current .rs-rail::before {
+  background: linear-gradient(var(--green-600) 50%, var(--gray-300) 50%);
+}
+
+.rs-stop:first-child .rs-rail::before {
+  top: 50%;
+}
+
+.rs-stop:last-child .rs-rail::before {
+  bottom: 50%;
+}
+
+.rs-dot {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: 18px;
+  height: 18px;
+  border: 3px solid var(--gray-400);
+  border-radius: 50%;
+  background: #fff;
+  color: #fff;
+}
+
+.rs-stop.is-passed .rs-dot {
+  border-color: var(--green-600);
+  background: var(--green-600);
+}
+
+.rs-stop.is-next .rs-dot {
+  border-color: var(--orange-500);
+}
+
+.rs-stop.is-current .rs-dot {
+  width: 30px;
+  height: 30px;
+  border: none;
+  background: var(--orange-500);
+  box-shadow: 0 0 0 0 rgba(251, 121, 43, 0.5);
+  animation: rs-beacon 1.8s ease-out infinite;
+}
+
+.rs-stop-main {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 8px 0;
+}
+
+.rs-station {
+  font-size: 1rem;
+  color: var(--gray-900);
+}
+
+.rs-stop.is-passed .rs-station {
+  color: var(--gray-600);
+}
+
+.rs-station-meta {
+  font-size: 0.8rem;
+  color: var(--gray-600);
+}
+
+.rs-time {
+  display: flex;
+  flex-direction: column;
+  font-variant-numeric: tabular-nums;
+}
+
+.rs-time.is-empty {
+  font-size: 0.8rem;
+  color: var(--gray-500);
+}
+
+.rs-time-label {
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: var(--gray-500);
+}
+
+.rs-time-scheduled {
+  font-weight: 700;
+}
+
+.rs-time-scheduled.is-struck {
+  color: var(--gray-500);
+  font-weight: 400;
+  text-decoration: line-through;
+}
+
+.rs-time-expected {
+  font-weight: 700;
+  color: var(--red-700);
+}
+
+.rs-time-expected.is-done {
+  color: var(--gray-700);
+}
+
+.rs-stop-delay {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 2px;
+}
+
+.rs-delay {
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+
+.rs-km {
+  font-size: 0.75rem;
+  color: var(--gray-500);
+}
+
+.rs-segment {
+  height: 46px;
+}
+
+.rs-line {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 4px;
+  transform: translateX(-50%);
+  background: var(--gray-300);
+}
+
+.rs-line-fill {
+  position: absolute;
+  inset: 0 0 auto;
+  background: var(--green-600);
+  transition: height 1s linear;
+}
+
+.rs-train {
+  position: absolute;
+  left: 50%;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: var(--orange-500);
+  color: #fff;
+  transform: translate(-50%, -50%);
+  transition: top 1s linear;
+  animation: rs-beacon 1.8s ease-out infinite;
+}
+
+.rs-segment-info {
+  grid-column: 2 / -1;
+  font-size: 0.78rem;
+  color: var(--gray-500);
+}
+
+.rs-segment.is-running .rs-segment-info strong {
+  color: var(--orange-700);
+}
+
+.rs-note {
+  margin: 0;
+  padding: 12px 20px 16px;
+  border-top: 1px solid var(--gray-200);
+}
+
+@keyframes rs-beacon {
+  0% {
+    box-shadow: 0 0 0 0 rgba(251, 121, 43, 0.55);
+  }
+  100% {
+    box-shadow: 0 0 0 12px rgba(251, 121, 43, 0);
+  }
+}
+
+@media (max-width: 720px) {
+  .rs-head,
+  .rs-status {
+    flex-wrap: wrap;
+  }
+
+  .rs-stop,
+  .rs-segment {
+    grid-template-columns: 34px minmax(0, 1fr) auto;
+  }
+
+  .rs-stop .rs-time {
+    display: none;
+  }
+
+  .rs-updated {
+    margin-left: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rs-stop.is-current .rs-dot,
+  .rs-train {
+    animation: none;
+  }
+  .rs-progress-fill,
+  .rs-progress-train,
+  .rs-line-fill,
+  .rs-train {
+    transition: none;
+  }
+}
